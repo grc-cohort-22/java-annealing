@@ -12,7 +12,18 @@ public class ProblemSolving {
    * @return true if every word starts with A (case-insensitive), false otherwise.
    */
   public static boolean allStartWithA(Set<String> words) {
-    return false;
+    if (words.isEmpty()) {
+      return true;
+    }
+    for (String word : words) {
+      word = word.toLowerCase();
+      char firstletter = word.charAt(0);
+
+      if (firstletter != 'a') {
+        return false;
+      }
+    }
+    return true;
   }
 
   /**
@@ -24,6 +35,14 @@ public class ProblemSolving {
    * @return true if there is at least one empty string, false otherwise
    */
   public static boolean hasEmptyString(Set<String> words) {
+    if (words.isEmpty()) {
+      return false;
+    }
+    for (String word : words) {
+      if (word.isEmpty()) {
+        return true;
+      }
+    }
     return false;
   }
 
@@ -36,7 +55,17 @@ public class ProblemSolving {
    * @return the maximum length of a word in the set
    */
   public static int maxLength(Set<String> words) {
-    return 0;
+    if (words.isEmpty()) {
+      return 0;
+    }
+    int maxNum = 0;
+    for (String word : words) {
+      int current = word.length();
+      if (current > maxNum) {
+        maxNum = current;
+      }
+    }
+    return maxNum;
   }
 
  /**
@@ -48,6 +77,16 @@ public class ProblemSolving {
    * @return the minimum length of a word in the set
    */
   public static int minLength(Set<String> words) {
-    return Integer.MAX_VALUE;
+    if (words.isEmpty()) {
+      return Integer.MAX_VALUE;
+    }
+    int minNum = Integer.MAX_VALUE;
+    for (String word : words) {
+      int current = word.length();
+      if (current < minNum) {
+        minNum = current;
+      }
+    }
+    return minNum;
   }
 }
