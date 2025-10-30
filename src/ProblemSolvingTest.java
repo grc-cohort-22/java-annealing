@@ -30,10 +30,27 @@ public class ProblemSolvingTest {
   // TODO:
   // Come up with more tests to thoroughly test testAllStartWithA
   // Suggestions:
-  //  - test an empty set
-  //  - test a set where none start with A
-  //  - test a set with only a single element
-  //  - more you can think of!
+
+  @Test 
+  void testAllStartWithA_emptySet() {
+    Set<String> input = Set.of();
+    boolean actual = ProblemSolving.allStartWithA(input);
+    assertTrue(actual);
+  }
+
+  @Test
+  void testAllStartWithA_noA(){
+    Set<String> input = Set.of("boolean", "zebra", "lilian", "ryan");
+    boolean actual = ProblemSolving.allStartWithA(input);
+    assertFalse(actual);
+  }
+
+  @Test
+  void testAllStartWithA_singleElement(){
+    Set<String> input = Set.of("apple");
+    boolean actual = ProblemSolving.allStartWithA(input);
+    assertTrue(actual);
+  }
 
   @Test
   void testHasEmptyString_falseAllNonEmpty() {
@@ -58,7 +75,14 @@ public class ProblemSolvingTest {
 
   // TODO:
   // Come up with more tests to thoroughly test hasEmptyString
-  // Use your creativity here!
+  // Use your creativity here! 
+  @Test
+  void testHasEmptyString_oneElementEmpty(){
+    Set<String> input = Set.of("");
+    boolean actual = ProblemSolving.hasEmptyString(input);
+    assertTrue(actual);
+  }
+
 
 
   @Test
@@ -75,11 +99,45 @@ public class ProblemSolvingTest {
   // TODO:
   // Come up with more tests to thoroughly test maxLength
   // Use your creativity here!
+
+  @Test
+  void testMaxLength_multipleWords_moreWords() {
+    Set<String> input = Set.of("apple", "banana", "pear", "fig");
+    int actual = ProblemSolving.maxLength(input);
+    assertEquals(6, actual);
+  }
     
+  @Test
+  void testMaxLength_multipleWords_oneWord() {
+    Set<String> input = Set.of("pear");
+    int actual = ProblemSolving.maxLength(input);
+    assertEquals(4, actual);
+  }
   
   // TODO:
   // Come up with ALL tests to thoroughly test minLength
   // Use your creativity here, and consider looking back at the maxLength
   // tests for inspiration
+
+  @Test
+  void testMinLength_oneItem(){
+    Set<String> input = Set.of("apple");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(5, actual);
+  }
+
+  @Test 
+  void testMinLength_multipleWords() {
+    Set<String> input = Set.of("bob", "fred", "john", "tom");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(3, actual);
+  }
+
+  @Test
+  void testMinLength_emptySet(){
+    Set<String> input = Set.of();
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(Integer.MAX_VALUE, actual);
+  }
 
 }
