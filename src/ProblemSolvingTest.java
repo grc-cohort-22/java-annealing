@@ -27,13 +27,32 @@ public class ProblemSolvingTest {
     assertFalse(actual);
   }
 
-  // TODO:
-  // Come up with more tests to thoroughly test testAllStartWithA
-  // Suggestions:
-  //  - test an empty set
-  //  - test a set where none start with A
-  //  - test a set with only a single element
-  //  - more you can think of!
+  @Test
+  void testNoneStartsWithA(){
+    Set<String> input = Set.of("oval", "obama", "banana");
+
+    boolean actual = ProblemSolving.allStartWithA(input);
+
+    assertFalse(actual);
+  }
+
+  @Test
+  void testIfEmpty(){
+    Set<String> input = Set.of();
+
+    boolean actual = ProblemSolving.allStartWithA(input);
+
+    assertTrue(actual);
+  }
+
+  @Test
+  void testSingleElement(){
+    Set<String> input = Set.of("oval", "obama", "aman");
+
+    boolean actual = ProblemSolving.allStartWithA(input);
+
+    assertFalse(actual);
+  }
 
   @Test
   void testHasEmptyString_falseAllNonEmpty() {
@@ -56,9 +75,32 @@ public class ProblemSolvingTest {
   }
 
 
+
+
   // TODO:
   // Come up with more tests to thoroughly test hasEmptyString
   // Use your creativity here!
+
+  
+  @Test
+  void testIfonlyOneElementIsEmpty(){
+    // arrange
+    Set<String> input = Set.of("");
+    // act
+    boolean actual = ProblemSolving.hasEmptyString(input);
+    // assert
+    assertTrue(actual);
+
+  }
+
+  @Test
+  void testEmptySet(){
+     Set<String> input = Set.of();
+    // act
+    boolean actual = ProblemSolving.hasEmptyString(input);
+    // assert
+    assertFalse(actual);
+  }
 
 
   @Test
@@ -76,10 +118,41 @@ public class ProblemSolvingTest {
   // Come up with more tests to thoroughly test maxLength
   // Use your creativity here!
     
+  @Test
+  void testMaxLength_emptyString(){
+    Set<String> input = Set.of();
+    int actual = ProblemSolving.maxLength(input);
+    assertEquals(0, actual);
+  }
+  @Test
+  void testMaxLength_singleCharacter(){
+    Set<String> input = Set.of("a");
+    int actual = ProblemSolving.maxLength(input);
+    assertEquals(1, actual);
+  }
   
   // TODO:
   // Come up with ALL tests to thoroughly test minLength
   // Use your creativity here, and consider looking back at the maxLength
   // tests for inspiration
+  @Test
+  void testMinLength_multipleWords(){
+    Set<String> input = Set.of("potato","cheese","egg");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(3, actual);
+  }
+
+  @Test
+  void testMinLength_EmptySet(){
+    Set<String> input = Set.of();
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(Integer.MAX_VALUE, actual);
+  }
+  @Test
+  void testMinLength_EmptyString(){
+    Set<String> input = Set.of("");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(0, actual);
+  }
 
 }
