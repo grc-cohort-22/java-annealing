@@ -112,4 +112,16 @@ public class ProblemSolvingTest {
   // Use your creativity here, and consider looking back at the maxLength
   // tests for inspiration
 
+  @Test
+  void testMinLength_normalCase() {
+    // Arrange 
+    Set<String> input = Set.of("banana", "pie", "apple", "vicus");
+
+    // Act
+    int actual = ProblemSolving.minLength(input);
+
+    // Act
+    assertEquals(3, actual);
+  } 
+
 }
