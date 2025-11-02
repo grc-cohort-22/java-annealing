@@ -143,7 +143,7 @@ public class ProblemSolvingTest {
   // tests for inspiration
 
   @Test
-  void testMinLength_normalCase() {
+  void testMinLengthNormalCase() {
     // Arrange 
     Set<String> input = Set.of("banana", "pie", "apple", "vicus");
 
@@ -152,6 +152,20 @@ public class ProblemSolvingTest {
 
     // Act
     assertEquals(3, actual);
-  } 
+  }
+  
+  @Test
+  void testMinLengthSameLengths() {
+    // Arrange
+    Set<String> words = Set.of("dog", "cat", "pig");
+
+    // Act
+    int actual = ProblemSolving.minLength(words);
+
+    // Assert
+    assertEquals(3, actual);
+  }
+
+  
 
 }
