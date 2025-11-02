@@ -27,6 +27,36 @@ public class ProblemSolvingTest {
     assertFalse(actual);
   }
 
+  @Test
+  void testAllStartWithA_startsWithB() {
+    // arrange
+    Set<String> input = Set.of("barmadillo", "butopia", "bArcanine");
+    // act
+    boolean actual = ProblemSolving.allStartWithA(input);
+    // assert
+    assertFalse(actual);
+  }
+
+  @Test
+  void testAllStartWithA_upperAndLowerCase() {
+    // arrange
+    Set<String> input = Set.of("a", "A");
+    // act
+    boolean actual = ProblemSolving.allStartWithA(input);
+    // assert
+    assertTrue(actual);
+  }  
+
+  @Test
+  void testAllStartWithA_isEmpty() {
+    // arrange
+    Set<String> input = Set.of();
+    // act
+    boolean actual = ProblemSolving.allStartWithA(input);
+    // assert
+    assertTrue(actual);
+  }
+
   // TODO:
   // Come up with more tests to thoroughly test testAllStartWithA
   // Suggestions:
@@ -55,10 +85,25 @@ public class ProblemSolvingTest {
     assertTrue(actual);
   }
 
+  @Test
+  void testHasEmptyString_trueWhenOnlyEmptyCase() {
+    // arrange
+    Set<String> input = Set.of("");
+    // act
+    boolean actual = ProblemSolving.hasEmptyString(input);
+    // assert
+    assertTrue(actual);
+  }
 
-  // TODO:
-  // Come up with more tests to thoroughly test hasEmptyString
-  // Use your creativity here!
+  @Test
+  void testHasEmptyString_trueWhenCompletelyEmpty() {
+    // arrange
+    Set<String> input = Set.of();
+    // act
+    boolean actual = ProblemSolving.hasEmptyString(input);
+    // assert
+    assertFalse(actual);
+  }
 
 
   @Test
@@ -71,6 +116,36 @@ public class ProblemSolvingTest {
     assertEquals(9, actual);
   }
 
+  @Test
+  void testMaxLength_oneWordOnly() {
+    // arrange
+    Set<String> input = Set.of("commodius");
+    // act
+    int actual = ProblemSolving.maxLength(input);
+    // assert
+    assertEquals(9, actual);
+  }
+
+  @Test
+  void testMaxLength_specialCharacters() {
+    // arrange
+    Set<String> input = Set.of("$", "%", "\\");
+    // act
+    int actual = ProblemSolving.maxLength(input);
+    // assert
+    assertEquals(1, actual);
+  }
+
+  @Test
+  void testMaxLength_setIsEmpty() {
+    // arrange
+    Set<String> input = Set.of();
+    // act
+    int actual = ProblemSolving.maxLength(input);
+    // assert
+    assertEquals(0, actual);
+  }  
+
 
   // TODO:
   // Come up with more tests to thoroughly test maxLength
@@ -82,4 +157,38 @@ public class ProblemSolvingTest {
   // Use your creativity here, and consider looking back at the maxLength
   // tests for inspiration
 
+  @Test
+  void testminLength_findMinLength() {
+    Set<String> input = Set.of("a","happy","dog","walks","circles");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(1, actual);
+  }
+
+  @Test
+  void testminLength_findMinLengthEmpty() {
+    Set<String> input = Set.of();
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(Integer.MAX_VALUE, actual);
+  }
+
+  @Test
+  void testminLength_findMinLengthShort() {
+    Set<String> input = Set.of(""," ","   ","    ","      ");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(0, actual);
+  }
+
+  @Test
+  void testminLength_findMinLengthWhenOneEmptyandOneLong() {
+    Set<String> input = Set.of("","wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(0, actual);
+  }
+
+  @Test
+  void testminLength_findMinLengthWhenPostiveAndNegativeNumericValues() {
+    Set<String> input = Set.of("-10000000000000", "10000000000000");
+    int actual = ProblemSolving.minLength(input);
+    assertEquals(14, actual);
+  }
 }
