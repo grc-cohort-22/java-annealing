@@ -166,6 +166,19 @@ public class ProblemSolvingTest {
     assertEquals(3, actual);
   }
 
-  
+  @Test 
+  void testMinLengthEmptySet() {
+    // Arrange
+    Set<String> words = Set.of();
+
+    // Act
+    int actual = ProblemSolving.minLength(words);
+
+    // Assert 
+    assertEquals(0, actual);
+
+
+
+  }
 
 }
