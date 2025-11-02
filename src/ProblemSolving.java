@@ -69,7 +69,6 @@ public class ProblemSolving {
         return 0;
       }
 
-
       for (String word : words){
         if (word.length() > longest) {
           longest = word.length();
