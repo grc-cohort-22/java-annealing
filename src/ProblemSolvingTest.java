@@ -34,6 +34,16 @@ public class ProblemSolvingTest {
   //  - test a set where none start with A
   //  - test a set with only a single element
   //  - more you can think of!
+  @Test
+  void testAllStartsWithAEmptySet() {
+    // Arrange
+    Set<String> input = Set.of();  
+
+    // Act
+    boolean actual = ProblemSolving.allStartWithA(input);
+
+    assertTrue(actual);
+  }
 
   @Test
   void testHasEmptyString_falseAllNonEmpty() {
@@ -60,6 +70,26 @@ public class ProblemSolvingTest {
   // Come up with more tests to thoroughly test hasEmptyString
   // Use your creativity here!
 
+  @Test
+  void testHasEmptyString_falseNotEmpty() {
+    // arrange
+    Set<String> input = Set.of("armadillo", "   fake", "utopia", "yeah");
+    // act
+    boolean actual = ProblemSolving.hasEmptyString(input);
+    // assert
+    assertFalse(actual);
+  }
+
+
+  @Test
+  void testHasEmptyString_falseSpaceEmpty() {
+    // arrange
+    Set<String> input = Set.of("armadillo", "space inbetween", "utopia", "yeah");
+    // act
+    boolean actual = ProblemSolving.hasEmptyString(input);
+    // assert
+    assertFalse(actual);
+  }
 
   @Test
   void testMaxLength_multipleWords() {
@@ -75,11 +105,80 @@ public class ProblemSolvingTest {
   // TODO:
   // Come up with more tests to thoroughly test maxLength
   // Use your creativity here!
+    @Test
+  void testMaxLength_multipleSameLength() {
+    // arrange
+    Set<String> input = Set.of("a", "b", "c", "d");
+    // act
+    int actual = ProblemSolving.maxLength(input);
+    // assert
+    assertEquals(1, actual);
+  }
+
+  @Test
+  void testMaxLength_Empty() {
+    // arrange
+    Set<String> input = Set.of();
+    // act
+    int actual = ProblemSolving.maxLength(input);
+    // assert
+    assertEquals(0, actual);
+  }
+
+  @Test
+  void testMaxLength_EmptyString() {
+    // arrange
+    Set<String> input = Set.of("");
+    // act
+    int actual = ProblemSolving.maxLength(input);
+    // assert
+    assertEquals(0, actual);
+  }
+
     
   
   // TODO:
   // Come up with ALL tests to thoroughly test minLength
   // Use your creativity here, and consider looking back at the maxLength
   // tests for inspiration
+
+  @Test
+  void testMinLengthNormalCase() {
+    // Arrange 
+    Set<String> input = Set.of("banana", "pie", "apple", "vicus");
+
+    // Act
+    int actual = ProblemSolving.minLength(input);
+
+    // Act
+    assertEquals(3, actual);
+  }
+  
+  @Test
+  void testMinLengthSameLengths() {
+    // Arrange
+    Set<String> words = Set.of("dog", "cat", "pig");
+
+    // Act
+    int actual = ProblemSolving.minLength(words);
+
+    // Assert
+    assertEquals(3, actual);
+  }
+
+  @Test 
+  void testMinLengthEmptySet() {
+    // Arrange
+    Set<String> words = Set.of();
+
+    // Act
+    int actual = ProblemSolving.minLength(words);
+
+    // Assert 
+    assertEquals(0, actual);
+
+
+
+  }
 
 }

@@ -12,7 +12,23 @@ public class ProblemSolving {
    * @return true if every word starts with A (case-insensitive), false otherwise.
    */
   public static boolean allStartWithA(Set<String> words) {
-    return false;
+      //Edge case: empty set should return true
+      if (words.isEmpty()) {
+        return true;
+      }
+
+      // Loop through each word in the set
+      for (String word : words){
+        // If word equal null or word is empty 
+        if (word == null || word.isEmpty()) {
+          return false;
+        }
+        // if word's first character is not equal to 'a'
+        if (Character.toLowerCase(word.charAt(0)) != 'a') {
+          return false;
+        }
+      }
+    return true;
   }
 
   /**
@@ -24,6 +40,17 @@ public class ProblemSolving {
    * @return true if there is at least one empty string, false otherwise
    */
   public static boolean hasEmptyString(Set<String> words) {
+    // Edge case: If set if empty, return false
+    if (words.isEmpty()) {
+        return false;
+    }
+      // Loop through each word in the set
+      for (String word : words){
+        // if word is equal to null or word is an empty string 
+        if (word == null || word.isEmpty()) {
+          return true;
+        }
+      }
     return false;
   }
 
@@ -36,7 +63,20 @@ public class ProblemSolving {
    * @return the maximum length of a word in the set
    */
   public static int maxLength(Set<String> words) {
-    return 0;
+      int longest = 0;
+
+      if (words.isEmpty()) {
+        return 0;
+      }
+
+      for (String word : words){
+        if (word.length() > longest) {
+          longest = word.length();
+        }
+      }
+
+
+    return longest;
   }
 
  /**
@@ -48,6 +88,20 @@ public class ProblemSolving {
    * @return the minimum length of a word in the set
    */
   public static int minLength(Set<String> words) {
-    return Integer.MAX_VALUE;
+      int shortest = Integer.MAX_VALUE;
+
+      if (words.isEmpty()) {
+        return 0;
+      }
+
+
+      for (String word : words){
+        if (word.length() < shortest) {
+          shortest = word.length();
+        }
+      }
+
+
+    return shortest;
   }
 }
