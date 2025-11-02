@@ -88,7 +88,7 @@ public class ProblemSolving {
    * @return the minimum length of a word in the set
    */
   public static int minLength(Set<String> words) {
-      int shortest = 0;
+      int shortest = Integer.MAX_VALUE;
 
       if (words.isEmpty()) {
         return 0;
