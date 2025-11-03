@@ -12,7 +12,19 @@ public class ProblemSolving {
    * @return true if every word starts with A (case-insensitive), false otherwise.
    */
   public static boolean allStartWithA(Set<String> words) {
-    return false;
+    if (words == null || words.isEmpty()) {
+      return false;
+    }
+
+    for (String word : words) {
+
+      if (words == null || !word.toLowerCase().startsWith("a")) {
+        return false;
+
+      }
+
+    }
+    return true;
   }
 
   /**
@@ -24,8 +36,27 @@ public class ProblemSolving {
    * @return true if there is at least one empty string, false otherwise
    */
   public static boolean hasEmptyString(Set<String> words) {
-    return false;
-  }
+    
+    
+        //check if there's empty string
+    if (words.isEmpty()) {
+      return false;
+    }
+    //String newWords = ""; --> not applicable for this
+
+    //for loop in the words --> was thinking of using.contains (wasnt sure)
+    // or .equals
+    for ( String word : words) {
+      if (word.equals("") ) {
+        return true;
+      } 
+      }
+      //if none is empty, return false
+      return false;
+    }
+
+
+  
 
   /**
    * Returns the length of the longest word in the set.
@@ -36,10 +67,25 @@ public class ProblemSolving {
    * @return the maximum length of a word in the set
    */
   public static int maxLength(Set<String> words) {
-    return 0;
+
+    if (words == null || words.isEmpty()) {
+      return 0;
+    }
+
+    int max = 0;
+
+    for (String word : words) {
+      // System.out.println(word);
+      int length = word.length();
+      if (word != null && length > max) {
+        max = length;
+      }
+    }
+    return max;
+
   }
 
- /**
+  /**
    * Returns the length of the shortest word in the set.
    * 
    * Edge case: if set is empty, return Integer.MAX_VALUE
@@ -48,6 +94,27 @@ public class ProblemSolving {
    * @return the minimum length of a word in the set
    */
   public static int minLength(Set<String> words) {
-    return Integer.MAX_VALUE;
+    // return Integer.MAX_VALUE;
+    // pseudo code
+    // word = [];
+
+    // tolowercase
+    // .lenght
+    // for each / for loop --> .lenght
+    // int min = 0;
+
+    if (words.isEmpty()) {
+      return Integer.MAX_VALUE;
+    }
+    int min = Integer.MAX_VALUE;
+    for (String word : words) {
+      // System.out.println(word);
+      int length = word.length();
+      if (length < min) {
+        min = length;
+      }
+    }
+    return min;
   }
+
 }
